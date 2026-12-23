@@ -140,7 +140,7 @@
 
   /* 第捌幕初始全暗，长按才亮 */
   scenes[7].panel.querySelector('.dark-veil').style.opacity=0.82;
-  scenes[7].bgImg.style.filter='blur(28px) saturate(1.35) brightness(.45)';
+  scenes[7].bgImg.style.filter=scenes[7].bgImg2.style.filter='brightness(.45)';
 
   var chapNow=document.getElementById('chapNow'),progFill=document.getElementById('progFill');
   var pill=document.getElementById('pill'),pillStory=document.getElementById('pillStory'),pillWorks=document.getElementById('pillWorks');
@@ -182,7 +182,8 @@
       sc.el.style.zIndex=String(20-Math.round(ad*10));
       /* 背景层：最慢、景深模糊 */
       sc.bg.style.transform='translate3d('+(px*-16+d*-34)+'px,'+(py*-10+d*52)+'px,-160px) scale('+(1.16+ad*0.05)+')';
-      /* 背景实时强模糊：原图 + filter blur(28px) saturate(1.35)，不用预模糊图凑数 */
+      /* 背景景深模糊（on-air 原版逐帧）：居中 blur 仅 2.5px，离幕越远越糊、越淡 */
+      sc.bg.style.filter='blur('+(2.5+ad*7)+'px) saturate('+(1-ad*0.25)+')';
       /* 中景漫画格：镜头推进（退出时放大掠过）、随滚动速度倾斜、鼠标 3D 倾斜 */
       if(sc.wrap){
         var push=Math.max(0,-d)*0.22;               /* 退出幕向镜头扑来 */
@@ -193,7 +194,7 @@
         sc.wrap.style.transform=base+'translate3d('+tx+'px,'+ty+'px,'+(-ad*190+push*260)+'px)'+
           ' rotateY('+(d*24+px*7)+'deg) rotateX('+(-py*5+Math.max(-7,Math.min(7,vel*-2.2)))+'deg)'+
           ' rotateZ('+(d*1.6)+'deg) scale('+scale+')';
-        if(sc._wf){sc._wf=0;sc.wrap.style.filter='none';}
+        sc.wrap.style.filter='blur('+(ad*ad*3.2)+'px)';
         /* 格内图反向慢移，框与图错速 */
         var pT='translate3d('+(px*-12)+'px,'+(d*-30+py*-9)+'px,0) scale(1.06)';
         sc.pImg.style.transform=pT;if(sc.pImg2)sc.pImg2.style.transform=pT;
@@ -202,8 +203,7 @@
       if(sc.works)sc.works.style.transform='translate(-50%,-50%) translate3d('+(px*14)+'px,'+(d*90+py*10)+'px,'+(-ad*160)+'px) rotateY('+(d*14+px*4)+'deg) scale('+(1-ad*0.08)+')';
       /* 前景巨字：最快，掠过镜头 */
       sc.kanji.style.transform='translate3d('+(px*-46+d*-210)+'px,'+(py*-30+d*-70)+'px,120px) scale('+(1+Math.max(0,-d)*0.35)+')';
-      var kb=ad>0.03?Math.round(ad*3.2/0.8)*0.8:0;
-      if(sc._kb!==kb){sc._kb=kb;sc.kanji.style.filter=kb?'blur('+kb+'px)':'none';}
+      sc.kanji.style.filter='blur('+(ad*2.4)+'px)';
       /* 文字层：中速，各自错峰 */
       sc.act.style.transform='translate3d('+(px*10+d*46)+'px,'+(py*6)+'px,60px)';
       sc.head.style.transform=mobile
@@ -307,7 +307,7 @@
   /* ---------- 幕内控件：滚到附近挂载，离开卸载 ---------- */
   function setLit(v){
     scenes[7].panel.querySelector('.dark-veil').style.opacity=0.82*(1-v);
-    scenes[7].bgImg.style.filter='blur(28px) saturate(1.35) brightness('+(0.45+0.55*v)+')';
+    scenes[7].bgImg.style.filter=scenes[7].bgImg2.style.filter='brightness('+(0.45+0.55*v)+')';
     var hb=document.getElementById('holdBtn');
     if(hb)hb.style.setProperty('--hold',v);
   }

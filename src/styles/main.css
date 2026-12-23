@@ -16,7 +16,7 @@ button{font-family:inherit;min-height:44px;cursor:pointer;background:none;border
 #stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:44;opacity:.5;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:45;
-  background:radial-gradient(125% 95% at 50% 44%,transparent 60%,rgba(23,19,16,.20) 100%)}
+  background:radial-gradient(125% 95% at 50% 44%,transparent 60%,rgba(23,19,16,.20))}
 /* 速度线（滚动越快越显） */
 #speed{position:fixed;inset:-22%;z-index:43;pointer-events:none;opacity:0;
   background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(23,19,16,.16) 0deg .35deg,transparent .35deg 4.5deg);
@@ -72,11 +72,13 @@ body.dark-ui #indexRail button.on{color:#ff6a5e}
 
 /* ---------- 分镜三层视差 ---------- */
 .scene{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity;transform-style:preserve-3d}
-.scene .bg{position:absolute;inset:-6%;will-change:transform}
-.scene .bg img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(28px) saturate(1.35);transform:scale(1.12)}
-.scene .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(241,231,211,.20),rgba(241,231,211,.05) 40%,rgba(241,231,211,.28))}
-.scene.dark .bg::after{background:linear-gradient(180deg,rgba(10,8,6,.5),rgba(10,8,6,.22) 42%,rgba(10,8,6,.62))}
-.scene.red .bg::after{background:linear-gradient(180deg,rgba(120,18,12,.24),rgba(120,18,12,.06) 42%,rgba(90,12,8,.4))}
+/* 背景（kangjunshu/on-air 原版）：同一场景图放大铺满，本身不降透明度、不写固定模糊；
+   景深模糊由 JS 逐帧按距当前幕距离写 filter，居中仅 blur(2.5px)，米纸渐变罩压住画面 */
+.scene .bg{position:absolute;inset:-6%;will-change:transform,filter}
+.scene .bg img{width:100%;height:100%;object-fit:cover;display:block}
+.scene .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(241,231,211,.34),rgba(241,231,211,.12) 40%,rgba(241,231,211,.42))}
+.scene.dark .bg::after{background:linear-gradient(180deg,rgba(10,8,6,.5),rgba(10,8,6,.22) 40%,rgba(10,8,6,.62))}
+.scene.red .bg::after{background:linear-gradient(180deg,rgba(120,18,12,.24),rgba(120,18,12,.06) 40%,rgba(90,12,8,.4))}
 /* 中景：漫画格 */
 .panel-wrap{position:absolute;top:50%;z-index:5;will-change:transform;transform-style:preserve-3d}
 .scene.side-r .panel-wrap{right:clamp(56px,13vw,210px)}
