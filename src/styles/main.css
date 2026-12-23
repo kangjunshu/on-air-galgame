@@ -1202,3 +1202,151 @@ body.works-scene #duoSprites{opacity:0!important;visibility:hidden}
 @media(prefers-reduced-motion:reduce){
   .title-tools button,#galMenu button{transition:none}
 }
+
+/* ===== 电脑端修正：去鼠标遮罩 / 版心放大 / 首页视频限拉伸 ===== */
+/* 1) 鼠标：去掉跟随圆圈遮罩，恢复系统光标（仅精细指针，手机不受影响） */
+@media(pointer:fine){
+  #cursor{display:none!important}
+  body{cursor:auto}
+  a,button{cursor:pointer}
+  input{cursor:auto}
+  input[type=range]{cursor:pointer}
+}
+/* 2+3) 宽屏（>1024px）：整体放大铺满；首页视频源为 432x768 竖版，
+   不再拉满全宽横幅（原先放大 4 倍多必然糊），改右侧竖版画框接近原分辨率显示，
+   左栏标题/菜单同步放大填满版心。手机与平板不套用以下任何一条。 */
+@media(min-width:1025px){
+  /* --- 首页：左文案菜单 + 右竖版视频画框 --- */
+  #galTitle{--pad-x:clamp(56px,6vw,120px);--hero-w:min(540px,38vw,47vh)}
+  #galTitle video,#galTitle .poster{
+    left:auto;right:var(--pad-x);
+    top:clamp(92px,11vh,124px);bottom:clamp(60px,7.5vh,84px);
+    width:var(--hero-w);height:auto;
+    object-position:center 30%;
+    border:3px solid var(--ink);
+    box-shadow:18px 20px 0 rgba(23,19,16,.88);
+    -webkit-mask-image:none;mask-image:none;
+    animation:titlePushDesk 24s ease-in-out infinite alternate}
+  @keyframes titlePushDesk{from{transform:scale(1)}to{transform:scale(1.018) translate(-.4%,-.4%)}}
+  #galTitle .shade{display:none}
+  #galTitle::after{right:calc(var(--pad-x) - 120px);top:-6%;width:34vmax;height:34vmax}
+  .title-topbar{padding-top:calc(22px + env(safe-area-inset-top,0px))}
+  .title-brand{gap:14px;padding:11px 20px 11px 17px}
+  .title-brand strong{font-size:25px}
+  .brand-sub{font-size:11.5px}
+  .title-tools{gap:14px}
+  .title-tools button{width:56px;height:56px;min-height:56px}
+  #galTitleInner{justify-content:center;
+    padding:96px calc(var(--pad-x) + var(--hero-w) + clamp(48px,5vw,96px))
+            calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+            var(--pad-x)}
+  .title-group{max-width:100%}
+  #galTitleInner h1{font-size:min(168px,11vw,19vh)}
+  .title-en{font-size:clamp(18px,1.8vw,26px)}
+  .title-brush{width:min(420px,72%);height:20px;margin:20px 0 18px 5px}
+  .title-tagline{font-size:clamp(18px,1.7vw,23px);letter-spacing:.3em}
+  #galTitleInner p{margin-top:12px;font-size:16px;line-height:1.95;max-width:600px}
+  #galMenu{width:min(700px,100%);gap:15px;margin-top:34px}
+  #galMenu button{height:68px;min-height:64px;padding:0 36px;font-size:20px;gap:20px;
+    box-shadow:8px 8px 0 rgba(23,19,16,.9)}
+  #galMenu button .m-en{font-size:13px}
+  .title-meta{font-size:12px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .title-meta .meta-tag{padding:8px 16px 8px calc(16px + .26em)}
+
+  /* --- 剧情页：主视觉/文案/对话框/立绘整体放大 --- */
+  .topbar{padding-top:calc(18px + env(safe-area-inset-top,0px));
+    padding-left:clamp(48px,5vw,84px);padding-right:clamp(48px,5vw,84px)}
+  .wordmark{font-size:20px}
+  .wordmark small{font-size:10px}
+  .pill button{padding:7px 19px 7px calc(19px + .2em);font-size:13px;min-height:38px}
+  #galBar button{min-height:40px;padding:8px 20px 8px calc(20px + .3em);font-size:13px}
+  #galStats{left:clamp(48px,5vw,84px);top:calc(80px + env(safe-area-inset-top,0px));
+    height:38px;gap:14px;padding:0 16px}
+  #galStats .st{font-size:11.5px}
+  #galStats .bar{width:48px;height:6px}
+  #galStats output{font-size:13px;min-width:18px}
+  .act{left:clamp(48px,5vw,84px);top:130px;height:38px;padding:3px 17px 3px 3px;gap:11px}
+  .act .no{width:31px;height:31px;font-size:13px}
+  .act .name{font-size:17px}
+  .act .en{font-size:10px}
+  .side-note{left:24px;font-size:11px}
+  #indexRail{right:22px}
+  #indexRail button{font-size:11.5px;min-height:34px}
+  #indexRail .tick{width:17px}
+  #indexRail button.on .tick{width:34px}
+  .panel-wrap,.headline{top:calc(50% - 66px)}
+  .scene.side-r .panel-wrap{right:clamp(210px,14.5vw,300px)}
+  .scene.side-l .panel-wrap{left:clamp(210px,14.5vw,300px)}
+  .panel{width:min(740px,41vw,72vh)}
+  .headline{max-width:min(520px,36vw)}
+  .scene.side-r .headline{left:clamp(72px,6.5vw,128px)}
+  .scene.side-l .headline{right:clamp(72px,6.5vw,128px)}
+  .headline .meta{font-size:12.5px}
+  .headline h2{font-size:clamp(52px,5.2vw,84px);margin:14px 0 18px}
+  .headline p{font-size:17px;line-height:1.95;max-width:450px}
+  .ctrl{margin-top:24px}
+  .ctrl label{font-size:12.5px}
+  input[type=range]{width:min(340px,68vw)}
+  .wave{height:68px}
+  #holdBtn{width:122px;height:122px;font-size:16px}
+  .choices{gap:34px;margin-top:28px}
+  .choice .ball{width:90px}
+  .choice .cname{font-size:18px}
+  .credits{font-size:16.5px;line-height:2.35}
+  #restart{padding:16px 42px 16px calc(42px + .34em);font-size:15.5px}
+  .works-wrap{top:calc(50% - 62px);width:min(1240px,calc(100vw - 220px))}
+  .filters{gap:12px;margin-bottom:22px}
+  .filters button{padding:9px 24px 9px calc(24px + .24em);font-size:13.5px;min-height:46px}
+  .cards{gap:clamp(18px,2.6vw,36px)}
+  .card .face{height:clamp(180px,28vh,280px)}
+  .card .face .glyph{font-size:56px}
+  .card h3{font-size:27px;padding:18px 24px 8px}
+  .card p{font-size:14px;line-height:1.85;padding:0 24px}
+  .card{padding-bottom:20px}
+  #duoSprites .sprite{width:128px;height:180px;
+    bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #duoSprites .sprite.left{left:48px}
+  #duoSprites .sprite.right{right:52px}
+  #galDialog{width:min(900px,64vw);min-height:118px;padding:32px 44px 22px;
+    bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #galName{font-size:16.5px;padding:8px 24px 8px calc(24px + .3em)}
+  #galText{font-size:19px;line-height:1.95;min-height:60px}
+  #galChoices .q{font-size:26px}
+  .galChoice{width:min(660px,92vw);padding:20px 30px;font-size:18.5px;min-height:70px}
+  #galChapter span{font-size:36px;padding:20px 40px 20px calc(40px + .34em)}
+  .progress{padding-left:clamp(48px,5vw,84px);padding-right:clamp(48px,5vw,84px)}
+  .progress .chap{font-size:15px}
+  .progress .hint{font-size:11px}
+  .galSheet{width:min(600px,94vw)}
+  .menu-sheet{width:min(500px,94vw)}
+  .menu-row>span{font-size:18.5px}
+  .menu-row{min-height:58px}
+}
+/* 宽屏矮窗（笔记本/分屏）：收一档但仍铺满，不压顶栏与对话框 */
+@media(min-width:1025px) and (max-height:760px){
+  #galTitleInner{padding-top:84px;
+    padding-bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #galTitleInner h1{font-size:min(124px,9vw,17vh)}
+  .title-brush{margin:14px 0 12px 5px;height:16px}
+  .title-tagline{font-size:17px}
+  #galTitleInner p{display:block;font-size:14.5px;margin-top:8px}
+  #galMenu{gap:11px;margin-top:24px}
+  #galMenu button{height:56px;min-height:54px;font-size:18px}
+  #galTitle video,#galTitle .poster{top:88px;bottom:56px}
+  .act{top:122px}
+  .panel{width:min(640px,40vw,68vh)}
+  .headline h2{font-size:clamp(44px,4.4vw,60px);margin:10px 0 12px}
+  .headline p{font-size:15.5px;line-height:1.85}
+  #holdBtn{width:100px;height:100px}
+  .choice .ball{width:72px}
+  .card .face{height:clamp(132px,23vh,186px)}
+  .works-wrap{top:calc(50% - 70px)}
+  #duoSprites .sprite{width:112px;height:158px;
+    bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #galDialog{min-height:104px;padding:28px 38px 18px;
+    bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #galText{font-size:17px;min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){
+  #galTitle video,#galTitle .poster{animation:none}
+}
