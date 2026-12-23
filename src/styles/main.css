@@ -1204,20 +1204,35 @@ body.works-scene #duoSprites{opacity:0!important;visibility:hidden}
 }
 
 /* ===== 电脑端修正：去鼠标遮罩 / 版心放大 / 首页视频限拉伸 ===== */
-/* 1) 鼠标：去掉跟随圆圈遮罩，恢复系统光标（仅精细指针，手机不受影响） */
+/* 1) 鼠标中和：去掉大面积圆圈遮罩，只留小圆点+细描边小圈；
+   悬停可点处才放大变色并露出提示字，不挡画面（仅精细指针，手机不受影响） */
 @media(pointer:fine){
-  #cursor{display:none!important}
-  body{cursor:auto}
-  a,button{cursor:pointer}
-  input{cursor:auto}
-  input[type=range]{cursor:pointer}
+  body,a,button,input{cursor:none}
+  #cursor{display:flex;width:78px;height:78px;background:none;border:none;box-shadow:none;
+    z-index:97;align-items:center;justify-content:center}
+  #cursor::before{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;
+    transform:translate(-50%,-50%);border-radius:50%;
+    border:1.5px solid rgba(23,19,16,.75);background:rgba(255,253,246,.10);
+    box-shadow:0 0 0 1px rgba(241,231,211,.4),inset 0 0 0 1px rgba(241,231,211,.25);
+    transition:width .28s cubic-bezier(.3,1.4,.4,1),height .28s cubic-bezier(.3,1.4,.4,1),
+      border-color .28s,background-color .28s}
+  #cursor::after{width:4px;height:4px;left:50%;top:50%;transform:translate(-50%,-50%)}
+  #cursor span{position:absolute;left:50%;top:calc(50% + 20px);transform:translate(-50%,4px);
+    white-space:nowrap;font-size:10px;font-weight:900;letter-spacing:.18em;color:#f1e7d3;
+    background:rgba(23,19,16,.88);padding:3px 9px 3px calc(9px + .18em);border-radius:999px;
+    opacity:0;transition:opacity .25s,transform .25s}
+  #cursor.hot::before{width:52px;height:52px;border-color:var(--accent);
+    background:rgba(193,39,31,.08)}
+  #cursor.hot span{opacity:1;transform:translate(-50%,0)}
+  #cursor.down::before{width:22px;height:22px}
+  #cursor.hot.down::before{width:42px;height:42px}
 }
 /* 2+3) 宽屏（>1024px）：整体放大铺满；首页视频源为 432x768 竖版，
    不再拉满全宽横幅（原先放大 4 倍多必然糊），改右侧竖版画框接近原分辨率显示，
    左栏标题/菜单同步放大填满版心。手机与平板不套用以下任何一条。 */
 @media(min-width:1025px){
   /* --- 首页：左文案菜单 + 右竖版视频画框 --- */
-  #galTitle{--pad-x:clamp(56px,6vw,120px);--hero-w:min(540px,38vw,47vh)}
+  #galTitle{--pad-x:clamp(56px,6vw,120px);--hero-w:min(580px,40vw,50vh)}
   #galTitle video,#galTitle .poster{
     left:auto;right:var(--pad-x);
     top:clamp(92px,11vh,124px);bottom:clamp(60px,7.5vh,84px);
@@ -1277,8 +1292,8 @@ body.works-scene #duoSprites{opacity:0!important;visibility:hidden}
   .panel-wrap,.headline{top:calc(50% - 66px)}
   .scene.side-r .panel-wrap{right:clamp(210px,14.5vw,300px)}
   .scene.side-l .panel-wrap{left:clamp(210px,14.5vw,300px)}
-  .panel{width:min(740px,41vw,72vh)}
-  .headline{max-width:min(520px,36vw)}
+  .panel{width:min(790px,43vw,76vh)}
+  .headline{max-width:min(500px,35vw)}
   .scene.side-r .headline{left:clamp(72px,6.5vw,128px)}
   .scene.side-l .headline{right:clamp(72px,6.5vw,128px)}
   .headline .meta{font-size:12.5px}
@@ -1298,12 +1313,12 @@ body.works-scene #duoSprites{opacity:0!important;visibility:hidden}
   .filters{gap:12px;margin-bottom:22px}
   .filters button{padding:9px 24px 9px calc(24px + .24em);font-size:13.5px;min-height:46px}
   .cards{gap:clamp(18px,2.6vw,36px)}
-  .card .face{height:clamp(180px,28vh,280px)}
+  .card .face{height:clamp(190px,30vh,300px)}
   .card .face .glyph{font-size:56px}
   .card h3{font-size:27px;padding:18px 24px 8px}
   .card p{font-size:14px;line-height:1.85;padding:0 24px}
   .card{padding-bottom:20px}
-  #duoSprites .sprite{width:128px;height:180px;
+  #duoSprites .sprite{width:136px;height:190px;
     bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #duoSprites .sprite.left{left:48px}
   #duoSprites .sprite.right{right:52px}

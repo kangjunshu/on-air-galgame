@@ -259,6 +259,13 @@
     tx2=e.clientX;ty2=e.clientY;
     mx=(e.clientX/innerWidth-0.5)*2;my=(e.clientY/innerHeight-0.5)*2;
   },{passive:true});
+  /* 光标小圈：悬停可点处才放大变色露提示，按下轻缩 */
+  addEventListener('pointerover',function(e){
+    var t=e.target.closest?e.target.closest('button:not(:disabled),a,input,.card,.panel,.memory-card'):null;
+    cursor.classList.toggle('hot',!!t);
+  },{passive:true});
+  addEventListener('pointerdown',function(){cursor.classList.add('down');},{passive:true});
+  addEventListener('pointerup',function(){cursor.classList.remove('down');},{passive:true});
   if(window.matchMedia('(pointer:fine)').matches)(function follow(){
     cx+=(tx2-cx)*0.16;cy+=(ty2-cy)*0.16;
     cursor.style.transform='translate('+(cx-39)+'px,'+(cy-39)+'px)';
