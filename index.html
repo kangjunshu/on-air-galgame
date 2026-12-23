@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>走进演播室 · Yuye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+
+<div id="stage" aria-label="走进演播室，十二幕滚动漫画"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="speed" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wordmark">YUYE<i>.</i><small>播音与主持</small></div>
+  <nav class="pill" id="pill" aria-label="故事与作品切换">
+    <span class="thumb"></span>
+    <button id="pillStory" class="on">故事<small>STORY</small></button>
+    <button id="pillWorks">作品<small>WORKS</small></button>
+  </nav>
+</header>
+<div class="side-note">走进演播室 · 十二幕</div>
+
+<div class="progress" aria-hidden="true">
+  <span class="chap"><b id="chapNow">01</b> / 12</span>
+  <span class="track"><span class="fill" id="progFill"></span></span>
+  <span class="hint">滚动 · 横拖翻页 · 点漫画格</span>
+</div>
+<nav id="indexRail" aria-label="十二幕索引"></nav>
+<div id="cursor" aria-hidden="true"><span id="cursorText">向下滚动</span></div>
+
+<div id="galStats" aria-label="状态">
+  <span class="st">声线<span class="bar"><span class="fill" id="gfVoice" style="display:block"></span></span><output id="gvVoice">20</output></span>
+  <span class="st">勇气<span class="bar"><span class="fill" id="gfBrave" style="display:block"></span></span><output id="gvBrave">20</output></span>
+  <span class="st">心动<span style="color:var(--accent)">♥</span><span class="bar"><span class="fill" id="gfLike" style="display:block"></span></span><output id="gvLike">20</output></span>
+</div>
+<div id="galChoices" role="group" aria-label="做出选择"></div>
+<button id="galDialog" aria-label="对话框，点击推进剧情">
+  <span id="galName">Yuye</span><span id="galText"></span><span id="galCue">▼</span>
+</button>
+<nav id="galBar" aria-label="游戏工具">
+  <button id="galBack">回退</button><button id="galSave">存档</button>
+  <button id="galAuto" aria-pressed="false">自动</button><button id="galFast" aria-pressed="false">快进</button>
+  <button id="galMenuBtn">菜单</button>
+</nav>
+<section id="galTitle" aria-label="游戏首页">
+  <img class="poster" src="assets/img-01.svg" alt="">
+  <video id="galTitleVideo" data-video="1" poster="assets/img-01.svg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="动态首页：少年推开演播室的门，红灯亮起"></video>
+  <div class="shade"></div>
+  <div id="galTitleInner">
+    <span class="onair"><i></i>ON AIR · 交互游戏</span>
+    <h1>走进<br>演播<em>室</em></h1>
+    <p>北海的夏天长得像没有尽头。第一次出镜前的一小时，耳机那头，有个人比你还紧张——他叫沈砚，是你的导播。</p>
+    <div id="galMenu">
+      <button id="galStart" class="primary">开始游戏</button>
+      <button id="galContinue" disabled>继续</button>
+      <button id="galChars">人物</button><button id="galHow">玩法</button>
+    </div>
+    <div id="galTitleMeta">双男主 · 青春文学 · 十二幕 · 十二张CG · 双人同框 · 四种结局</div>
+  </div>
+</section>
+<div class="galModal" id="galSaveModal" role="dialog" aria-modal="true" aria-label="存档">
+  <div class="galSheet"><h2>存<em>档</em></h2>
+  <p>三个档位，保存在本次游玩里。读档会回到存档那一幕，状态一起回来。</p>
+  <div id="galSlots"></div><button class="closeBtn" data-galclose="galSaveModal">关 闭</button></div>
+</div>
+<div class="galModal" id="galHowModal" role="dialog" aria-modal="true" aria-label="玩法说明">
+  <div class="galSheet"><h2>玩<em>法</em></h2>
+  <p>点对话框一句一句往下走，也可以滑动跳幕。十二幕，从相遇到双人出镜。<br>
+  六处抉择会影响<b>声线</b>（专业）、<b>勇气</b>（敢不敢）和<b>沈砚心动</b>（♥）。日常小事也会悄悄涨心动。<br>
+  底部可回退、存档、自动、快进。四种结局：双人出镜 / 各自成长 / 错过 / 再练一遍。</p>
+  <button class="closeBtn" data-galclose="galHowModal">知 道 了</button></div>
+</div>
+<div class="galModal" id="galEndingModal" role="dialog" aria-modal="true" aria-label="结局">
+  <div class="galSheet" id="galEnding">
+    <img id="galEndingImg" src="assets/img-02.svg" alt="结局CG" style="display:none">
+    <p id="galEndingTag" style="letter-spacing:.4em;font-weight:900;color:var(--accent)">结局</p>
+    <div class="big" id="galEndingTitle">ON AIR</div>
+    <p id="galEndingText"></p>
+    <div class="scores"><span>声线<b id="geVoice">0</b></span><span>勇气<b id="geBrave">0</b></span><span>心动♥<b id="geLike">0</b></span></div>
+    <button class="closeBtn" id="galAgain">再 走 一 遍</button>
+    <button class="closeBtn" id="galToTitle" style="background:var(--ink)">回 到 首 页</button>
+  </div>
+</div>
+<div id="duoSprites" aria-hidden="true">
+  <figure class="sprite left" id="spriteYuye"><img src="assets/img-03.svg" alt=""><figcaption>Yuye</figcaption></figure>
+  <figure class="sprite right" id="spriteShen"><img src="assets/img-04.svg" alt=""><figcaption>沈砚</figcaption></figure>
+</div>
+<div id="galChapter" aria-hidden="true"><span>序章</span></div>
+<figure id="galCG" aria-label="CG画面，点击继续"><img src="assets/img-05.svg" alt="双男主CG画面"><img class="cg-top" src="assets/img-05.svg" alt=""><figcaption></figcaption></figure>
+<div class="galModal" id="galCharsModal" role="dialog" aria-modal="true" aria-label="人物介绍">
+  <div class="galSheet"><h2>人<em>物</em></h2>
+  <div class="charRow"><img src="assets/img-03.svg" alt="Yuye立绘"><div><b>Yuye · 主播</b><p>播音2608，第一次出镜。热烈、藏不住紧张，紧张了还往前站。普通话一级乙等 93.1 分。</p></div></div>
+  <div class="charRow"><img src="assets/img-04.svg" alt="沈砚立绘"><div><b>沈砚 · 导播</b><p>银框眼镜，眼下泪痣，耳机不离身。沉稳话少，温柔得小心翼翼——改稿只用铅笔，怕你介意。曾经也想站到镜头前。</p></div></div>
+  <button class="closeBtn" data-galclose="galCharsModal">知 道 了</button></div>
+</div>
+<div id="galToast" role="status"></div>
+
+<div id="spacer"></div>
+
+<script src="src/data/video-1.js"></script>
+<script src="src/data/video-2.js"></script>
+<script src="src/data/video-3.js"></script>
+<script src="src/components/video-loader.js"></script>
+<script src="src/main.js"></script>
+
+<script src="src/components/galgame.js"></script>

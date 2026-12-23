@@ -1,0 +1,9 @@
+{
+  "name": "on-air-galgame",
+  "private": true,
+  "version": "1.0.0",
+  "description": "走进演播室 · 双男主 Galgame",
+  "scripts": {
+    "start": "python3 -m http.server 8000"
+  }
+}
