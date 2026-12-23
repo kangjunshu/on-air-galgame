@@ -1,4 +1,3 @@
-
 (function(){
   "use strict";
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6,44 +5,56 @@
 
   /* ---------- 十二幕数据（全部同一画风动漫插画） ---------- */
   var DATA=[
-    {img:'assets/img-03.svg',kanji:'声',no:'壹',name:'入场',en:'ON AIR',side:'r',cursor:'向下滚动',
-     meta:'<b>01</b> · 演播室 / 主播台',title:'走进<br>演播<em>室</em>',sub:'一名播音生的十二幕。灯亮之前，先听见呼吸。',
+    {img:'assets/img-03.svg',no:'壹',name:'入场',en:'ON AIR',side:'r',cursor:'向下滚动',
+     meta:'<b>01</b> · 演播室 / 主播台',title:'念<em>白</em>',sub:'一名播音生的十六幕。灯亮之前，先听见呼吸。',
      cap:'故事从一扇门后开始，先听见的是<span class="red">呼吸</span>。',alt:'动漫插画：少年坐在演播室主播台前，红灯亮起',extra:'onair'},
-    {img:'assets/img-05.svg',kanji:'遇',no:'贰',name:'相遇',en:'THE MEETING',side:'l',cursor:'接过牛奶',
+    {img:'assets/img-05.svg',no:'贰',name:'相遇',en:'THE MEETING',side:'l',cursor:'接过牛奶',
      meta:'<b>02</b> · 清晨 06:40 · 第一章',title:'热牛奶<br>与<em>沈砚</em>',sub:'走廊很长，长到足够遇见一个人。他递来一杯热牛奶，说：以后你的耳机里，都是我。',
      cap:'牛奶是甜的，<span class="red">心跳</span>是乱的。',alt:'动漫插画：导播沈砚在清晨走廊把热牛奶递给抱着稿子的Yuye'},
-    {img:'assets/img-06.svg',kanji:'门',no:'叁',name:'门缝',en:'THE DOOR',side:'r',cursor:'拖开门',
-     meta:'<b>03</b> · 门外 / 门内',title:'推开<br>这扇<em>门</em>',sub:'门推开一条缝，光先于声音进来。拖动下面的滑杆，把门推开。',
+    {img:'assets/img-19.svg',no:'叁',name:'晨功',en:'MORNING PRACTICE',side:'r',cursor:'念出声',
+     meta:'<b>03</b> · 清晨 06:40 · 走廊',title:'晨功<br>有人<em>陪练</em>',sub:'绕口令念到舌头打结，导播间的人却把节拍敲得稳稳的。',
+     cap:'一个人练是功课，两个人练是<span class="red">约会</span>。',alt:'动漫插画：清晨走廊里少年抱着稿子练晨功，窗外海风吹动窗帘'},
+    {img:'assets/img-06.svg',no:'肆',name:'门缝',en:'THE DOOR',side:'r',cursor:'拖开门',
+     meta:'<b>04</b> · 门外 / 门内',title:'推开<br>这扇<em>门</em>',sub:'门推开一条缝，光先于声音进来。拖动下面的滑杆，把门推开。',
      cap:'手放在把手上，<span class="red">光</span>已经漏出来了。',alt:'动漫插画：少年站在演播室门前，门缝漏出红光',extra:'door'},
-    {img:'assets/img-07.svg',kanji:'麦',no:'肆',name:'话筒',en:'THE MIC',side:'l',cursor:'靠近一点',
-     meta:'<b>04</b> · 距离一拳 / 角度四十五度',title:'贴近<br>话<em>筒</em>',sub:'麦克风不放大情绪，只放大分寸。先听见呼吸，再听见词。',
+    {img:'assets/img-07.svg',no:'伍',name:'话筒',en:'THE MIC',side:'l',cursor:'靠近一点',
+     meta:'<b>05</b> · 距离一拳 / 角度四十五度',title:'贴近<br>话<em>筒</em>',sub:'麦克风不放大情绪，只放大分寸。先听见呼吸，再听见词。',
      cap:'音量留三分，<span class="red">分寸</span>留满格。',alt:'动漫插画：少年侧脸贴近录音棚电容话筒'},
-    {img:'assets/img-08.svg',kanji:'稿',no:'伍',name:'稿件',en:'THE SCRIPT',side:'r',cursor:'看标记',
-     meta:'<b>05</b> · 第三遍 / 红笔',title:'今晚的稿子<br>第<em>三</em>遍',sub:'停连是设计，重音是选择。红笔划过的地方，都是想清楚的地方。',
+    {img:'assets/img-17.svg',no:'陆',name:'玻璃',en:'THE GLASS',side:'r',cursor:'敲敲玻璃',
+     meta:'<b>06</b> · 导播间 / 玻璃两边',title:'玻璃<br>那<em>边</em>',sub:'一块玻璃，两个人。他在那边调推子，我在这边，把心跳调匀。',
+     cap:'玻璃隔得住声音，隔不住<span class="red">目光</span>。',alt:'动漫插画：导播沈砚隔着导播间玻璃看着主播台前的Yuye'},
+    {img:'assets/img-08.svg',no:'柒',name:'稿件',en:'THE SCRIPT',side:'r',cursor:'看标记',
+     meta:'<b>07</b> · 第三遍 / 红笔',title:'今晚的稿子<br>第<em>三</em>遍',sub:'停连是设计，重音是选择。红笔划过的地方，都是想清楚的地方。',
      cap:'／ 是停连，· 是<span class="red">重音</span>。',alt:'动漫插画：少年在台灯下用红笔标记稿件'},
-    {img:'assets/img-09.svg',kanji:'波',no:'陆',name:'声波',en:'THE WAVE',side:'l',cursor:'拖音量',
-     meta:'<b>06</b> · 耳机 / 回放',title:'听见<br>自<em>己</em>',sub:'声波一格格亮起来，像心跳被看见。拖动推子，找到刚刚好的音量。',
+    {img:'assets/img-09.svg',no:'捌',name:'声波',en:'THE WAVE',side:'l',cursor:'拖音量',
+     meta:'<b>08</b> · 耳机 / 回放',title:'听见<br>自<em>己</em>',sub:'声波一格格亮起来，像心跳被看见。拖动推子，找到刚刚好的音量。',
      cap:'太响是喊，太轻是躲，<span class="red">刚刚好</span>最难。',alt:'动漫插画：少年戴耳机闭眼聆听，红色声波环绕',extra:'wave'},
-    {img:'assets/img-10.svg',kanji:'镜',no:'柒',name:'镜头',en:'THE LENS',side:'r',cursor:'看镜头',
-     meta:'<b>07</b> · 校园融媒体 / 现场出镜',title:'站在<br>现<em>场</em>',sub:'镜头对准的不是脸，是目光的方向。把人带到现场，再开口。',
+    {img:'assets/img-10.svg',no:'玖',name:'镜头',en:'THE LENS',side:'r',cursor:'看镜头',
+     meta:'<b>09</b> · 校园融媒体 / 现场出镜',title:'站在<br>现<em>场</em>',sub:'镜头对准的不是脸，是目光的方向。把人带到现场，再开口。',
      cap:'话筒递出去，<span class="red">现场</span>就活了。',alt:'动漫插画：少年在校园里手持红话筒对着云台相机出镜'},
-    {img:'assets/img-11.svg',kanji:'光',no:'捌',name:'点亮',en:'HOLD TO LIGHT',side:'l',cursor:'按住别松',dark:true,
-     meta:'<b>08</b> · 舞台 / 一束光',title:'按住<br>点<em>亮</em>它',sub:'黑暗里站好，按住按钮别松手，让聚光灯一点点亮起来。',
+    {img:'assets/img-11.svg',no:'拾',name:'点亮',en:'HOLD TO LIGHT',side:'l',cursor:'按住别松',dark:true,
+     meta:'<b>10</b> · 舞台 / 一束光',title:'按住<br>点<em>亮</em>它',sub:'黑暗里站好，按住按钮别松手，让聚光灯一点点亮起来。',
      cap:'灯亮之前，先站<span class="red">稳</span>。',alt:'动漫插画：少年独自站在黑暗舞台的聚光灯下',extra:'hold'},
-    {img:'assets/img-12.svg',kanji:'色',no:'玖',name:'声线',en:'YOUR COLOUR',side:'r',cursor:'选一种',dark:true,
-     meta:'<b>09</b> · 三种声线 / 选一种',title:'你的声音<br>是<em>什么色</em>',sub:'石榴红热烈，深海蓝沉稳，鼠尾草清新。选一种，整个世界只剩它。',
+    {img:'assets/img-12.svg',no:'拾壹',name:'声线',en:'YOUR COLOUR',side:'r',cursor:'选一种',dark:true,
+     meta:'<b>11</b> · 三种声线 / 选一种',title:'你的声音<br>是<em>什么色</em>',sub:'石榴红热烈，深海蓝沉稳，鼠尾草清新。选一种，整个世界只剩它。',
      cap:'选一种<span class="red">声线</span>，全站跟着变。',alt:'动漫插画：少年伸手触碰红蓝绿三颗发光的声线球',extra:'voice'},
-    {img:'assets/img-13.svg',kanji:'忘',no:'拾',name:'忘记',en:'FORGET ME',side:'l',cursor:'记住这句',red:true,
-     meta:'<b>10</b> · 一句话',title:'好的播音<br>是让听众<br><em>忘记</em>你在播音',sub:'审美决定上限，技巧决定下限。感受是入口，标准是尺度，鉴赏是理解。',
+    {img:'assets/img-13.svg',no:'拾贰',name:'忘记',en:'FORGET ME',side:'l',cursor:'记住这句',red:true,
+     meta:'<b>12</b> · 一句话',title:'好的播音<br>是让听众<br><em>忘记</em>你在播音',sub:'审美决定上限，技巧决定下限。感受是入口，标准是尺度，鉴赏是理解。',
      cap:'不喊不煽，停顿一留，<span class="red">感情</span>自己出来。',alt:'动漫插画：红底之上少年迎风朗诵的侧脸'},
-    {img:'assets/img-14.svg',kanji:'影',no:'拾壹',name:'陈列',en:'THE WORKS',side:'r',cursor:'点一张',works:true,
-     meta:'<b>11</b> · 作品',title:'陈列',sub:'',cap:'作品不是陈列，是每一次开口的<span class="red">证据</span>。',
+    {img:'assets/img-14.svg',no:'拾叁',name:'陈列',en:'THE WORKS',side:'r',cursor:'点一张',works:true,
+     meta:'<b>13</b> · 作品',title:'陈列',sub:'',cap:'作品不是陈列，是每一次开口的<span class="red">证据</span>。',
      alt:'动漫插画：少年手持摄像机，监视器上是剪辑画面',extra:'works'},
-    {img:'assets/img-02.svg',kanji:'双',no:'拾贰',name:'双人',en:'ON AIR TOGETHER',side:'l',cursor:'一起开口',
-     meta:'<b>12</b> · 终章 · 双人出镜',title:'YUYE<em>×</em>沈砚',sub:'这次换我看着你。',
+    {img:'assets/img-24.svg',no:'拾肆',name:'击掌',en:'HIGH FIVE',side:'r',cursor:'击个掌',
+     meta:'<b>14</b> · 一条过之后',title:'击掌<br>的<em>温度</em>',sub:'掌心相碰的那一下，比掌声先到。原来庆祝也可以这么安静。',
+     cap:'一条过，<span class="red">击掌</span>为证。',alt:'动漫插画：Yuye与沈砚在导播间击掌庆祝一条过'},
+    {img:'assets/img-23.svg',no:'拾伍',name:'海边',en:'THE SEASIDE',side:'l',cursor:'看日出',
+     meta:'<b>15</b> · 清晨 / 港口',title:'海边<br>清<em>晨</em>',sub:'太阳从港口升起来，红得像一盏小小的灯。这次换我带路。',
+     cap:'海风里的话，要<span class="red">大声</span>说。',alt:'动漫插画：清晨海边两个少年并肩看日出，港口在远处'},
+    {img:'assets/img-02.svg',no:'拾陆',name:'双人',en:'ON AIR TOGETHER',side:'l',cursor:'一起开口',
+     meta:'<b>16</b> · 终章 · 双人出镜',title:'YUYE<em>×</em>沈砚',sub:'这次换我看着你。',
      cap:'下一次<span class="red">开口</span>，我们一起。',alt:'动漫插画：Yuye与沈砚并肩坐在主播台前双人出镜，红灯亮起',extra:'final'}
   ];
-  var N=DATA.length;
+  var N=DATA.length;window.__DATA=DATA;
 
   function extraHTML(d,i){
     if(d.extra==='onair')return '<div class="onair"><i></i>ON AIR</div><div class="scrollcue">滚动</div>';
@@ -86,7 +97,7 @@
     var works=d.works?'<div class="works-slot"></div>':'';
     s.innerHTML=
       '<div class="bg"><img src="'+d.img+'" alt="" '+(i===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async"><img class="swap-layer" alt="" decoding="async"></div>'+
-      '<div class="fg-kanji" aria-hidden="true">'+d.kanji+'</div>'+panel+works+
+      panel+works+
       '<div class="act"><span class="no">'+d.no+'</span><span class="name">'+d.name+'</span><span class="en">'+d.en+'</span></div>'+
       '<div class="headline"><div class="meta">'+d.meta+'</div><h2>'+d.title+'</h2>'+(d.sub?'<p>'+d.sub+'</p>':'')+'<div class="extra-slot"></div></div>'+
       '<div class="caption"><p>'+d.cap+'</p></div>'+
@@ -96,7 +107,7 @@
       bgImg2:s.querySelector('.bg img.swap-layer'),
       wrap:s.querySelector('.panel-wrap'),panel:s.querySelector('.panel'),
       pImg:s.querySelector('.panel img'),pImg2:s.querySelector('.panel img.swap-layer'),
-      kanji:s.querySelector('.fg-kanji'),currentArt:d.img,swapToken:0,hidden:false,
+      currentArt:d.img,swapToken:0,hidden:false,
       act:s.querySelector('.act'),head:s.querySelector('.headline'),
       cap:s.querySelector('.caption'),works:null,mounted:false,
       slot:s.querySelector('.extra-slot'),worksSlot:s.querySelector('.works-slot')};
@@ -124,9 +135,13 @@
   window.__preloadArt=preloadArt;
   window.__preloadSceneArt=function(i){if(DATA[i])preloadArt(DATA[i].img);};
 
-  /* 第捌幕初始全暗，长按才亮 */
-  scenes[7].panel.querySelector('.dark-veil').style.opacity=0.82;
-  scenes[7].bgImg.style.filter=scenes[7].bgImg2.style.filter='brightness(.45)';
+  /* 第拾幕初始全暗，长按画面蓄力才亮：光束 + 光池随进度渐亮 */
+  scenes[9].panel.querySelector('.dark-veil').style.opacity=0.82;
+  scenes[9].bgImg.style.filter=scenes[9].bgImg2.style.filter='brightness(.45)';
+  var spotBeam=document.createElement('span');spotBeam.className='spot-beam';spotBeam.setAttribute('aria-hidden','true');
+  var spotPool=document.createElement('span');spotPool.className='spot-pool';spotPool.setAttribute('aria-hidden','true');
+  scenes[9].panel.appendChild(spotBeam);scenes[9].panel.appendChild(spotPool);
+  scenes[9].panel.style.touchAction='pan-y'; /* 竖滑照常翻幕，静止长按蓄力 */
 
   var chapNow=document.getElementById('chapNow'),progFill=document.getElementById('progFill');
   var pill=document.getElementById('pill'),pillStory=document.getElementById('pillStory'),pillWorks=document.getElementById('pillWorks');
@@ -186,12 +201,10 @@
         sc.pImg.style.transform=pT;if(sc.pImg2)sc.pImg2.style.transform=pT;
         sc.panel.style.setProperty('--shine',(-70+px*90+ad*40)+'%');
       }
-      if(sc.works)sc.works.style.transform='translate(-50%,-50%) translate3d('+(px*14)+'px,'+(d*90+py*10)+'px,'+(-ad*160)+'px) rotateY('+(d*14+px*4)+'deg) scale('+(1-ad*0.08)+')';
-      /* 前景巨字：最快，掠过镜头 */
-      sc.kanji.style.transform='translate3d('+(px*-46+d*-210)+'px,'+(py*-30+d*-70)+'px,120px) scale('+(1+Math.max(0,-d)*0.35)+')';
-      sc.kanji.style.filter='blur('+(ad*2.4)+'px)';
+      /* 手机端卡区上下锚定填满，不再 -50% 居中位移；桌面保持居中 */
+      if(sc.works)sc.works.style.transform=(mobile?'':'translate(-50%,-50%) ')+'translate3d('+(px*14)+'px,'+(d*90+py*10)+'px,'+(-ad*160)+'px) rotateY('+(d*14+px*4)+'deg) scale('+(1-ad*0.08)+')';
       /* 文字层：中速，各自错峰 */
-      sc.act.style.transform='translate3d('+(px*10+d*46)+'px,'+(py*6)+'px,60px)';
+      sc.act.style.transform='translate3d('+(px*6+d*26)+'px,'+(py*4)+'px,60px)';
       sc.head.style.transform=mobile
         ? 'translate3d('+(px*16+d*86)+'px,'+(py*10)+'px,40px)'
         : 'translate3d('+(px*16+d*86)+'px,calc(-50% + '+(py*10)+'px),40px)';
@@ -203,7 +216,7 @@
       active=a;
       chapNow.textContent=('0'+(a+1)).slice(-2);
       cursorText.textContent=DATA[a].cursor;
-      var works=a>=10;
+      var works=a>=12;
       pill.classList.toggle('works',works);
       pillStory.classList.toggle('on',!works);
       pillWorks.classList.toggle('on',works);
@@ -216,7 +229,7 @@
       speedEl.style.transform='rotate('+(cur*7)+'deg) scale('+(1+Math.min(.25,Math.abs(vel)*.12))+')';
     }else if(speedEl.style.opacity!=='0')speedEl.style.opacity=0;
 
-    if(active===5&&!reduced){
+    if(active===7&&!reduced){
       var t=now/400;
       for(var j=0;j<bars.length;j++){
         var base=parseFloat(bars[j].dataset.h);
@@ -228,7 +241,7 @@
   requestAnimationFrame(render);
 
   pillStory.addEventListener('click',function(){goTo(0);});
-  pillWorks.addEventListener('click',function(){goTo(10);});
+  pillWorks.addEventListener('click',function(){goTo(12);});
 
   /* 侧边索引 */
   var rail=document.getElementById('indexRail'),railBtns=[];
@@ -255,10 +268,12 @@
   /* 横拖翻页（避开按钮/滑杆/卡片） */
   var dragX=null,dragY=null,dragged=false;
   stage.addEventListener('pointerdown',function(e){
+    if(window.__holdingLight)return; /* 点亮蓄力中，不翻页 */
     if(e.target.closest('button,input,.card,.filters'))return;
     dragX=e.clientX;dragY=e.clientY;dragged=false;
   });
   stage.addEventListener('pointermove',function(e){
+    if(window.__holdingLight){dragX=null;return;}
     if(dragX===null||dragged)return;
     var dx=e.clientX-dragX,dy=e.clientY-dragY;
     if(Math.abs(dx)>72&&Math.abs(dx)>Math.abs(dy)*1.4){
@@ -270,6 +285,7 @@
 
   /* 点漫画格：墨点迸溅 + 格子弹一下 */
   stage.addEventListener('click',function(e){
+    if(window.__suppressTapAt&&Date.now()-window.__suppressTapAt<450)return; /* 长按点亮松手，不算点击 */
     var panel=e.target.closest('.panel');
     if(!panel||dragged)return;
     panel.classList.remove('pulse');void panel.offsetWidth;panel.classList.add('pulse');
@@ -292,32 +308,77 @@
 
   /* ---------- 幕内控件：滚到附近挂载，离开卸载 ---------- */
   function setLit(v){
-    scenes[7].panel.querySelector('.dark-veil').style.opacity=0.82*(1-v);
-    scenes[7].bgImg.style.filter=scenes[7].bgImg2.style.filter='brightness('+(0.45+0.55*v)+')';
+    scenes[9].panel.querySelector('.dark-veil').style.opacity=0.82*(1-v);
+    scenes[9].bgImg.style.filter=scenes[9].bgImg2.style.filter='brightness('+(0.45+0.55*v)+')';
+    spotBeam.style.opacity=v;
+    spotBeam.style.transform='scaleX('+(0.5+0.5*v)+')';
+    spotPool.style.opacity=v*0.95;
+    var imgF='brightness('+(1+0.18*v)+') saturate('+(1+0.08*v)+')';
+    scenes[9].pImg.style.filter=imgF;
+    if(scenes[9].pImg2)scenes[9].pImg2.style.filter=imgF;
     var hb=document.getElementById('holdBtn');
     if(hb)hb.style.setProperty('--hold',v);
+    var gh=document.getElementById('galHold');
+    if(gh){gh.style.setProperty('--hold',v);
+      gh.querySelector('.pct').textContent=(v>0.01&&v<1)?Math.round(v*100)+'%':'';
+      if(!lit)gh.querySelector('.lbl').textContent=(holding&&v>0.04)?'别松手…':'按住画面 · 点亮聚光灯';}
   }
+  var holdDownAt=0;
   function holdLoop(){
     if(holding&&!lit){
       holdVal=Math.min(1,(performance.now()-holdStart)/1600);
       setLit(holdVal);
-      if(holdVal>=1){lit=true;holding=false;
+      if(holdVal>=1){lit=true;holding=false;window.__holdingLight=false;
         var hb=document.getElementById('holdBtn');if(hb)hb.textContent='亮了';
-        scenes[7].cap.innerHTML='<p>灯亮了，接下来只剩<span class="red">声音</span>。</p>';
-        cursorText.textContent='继续滚动';
-        setTimeout(function(){if(active===7)goTo(8);},900);
+        scenes[9].cap.innerHTML='<p>灯亮了，接下来只剩<span class="red">声音</span>。</p>';
+        cursorText.textContent='灯亮了';
+        var gh=document.getElementById('galHold');
+        if(gh){gh.classList.add('done');gh.querySelector('.lbl').textContent='灯亮了';
+          gh.querySelector('.pct').textContent='';
+          setTimeout(function(){gh.classList.remove('show');},1900);}
+        window.dispatchEvent(new CustomEvent('gal-lit'));
+        /* 游戏模式里不自动跳幕，留在本幕继续对话；纯滚动模式才顺势下一幕 */
+        var galOn=document.getElementById('galTitle').classList.contains('hide');
+        if(!galOn)setTimeout(function(){if(active===9)goTo(10);},900);
       }else requestAnimationFrame(holdLoop);
     }
   }
-  function holdBegin(e){if(lit)return;e.preventDefault();holding=true;
+  function holdBegin(e){if(lit)return;e.preventDefault();holding=true;window.__holdingLight=true;
+    holdDownAt=performance.now();
+    cursorText.textContent='别松手';
     holdStart=performance.now()-holdVal*1600;requestAnimationFrame(holdLoop);}
-  function holdEnd(){if(lit||!holding)return;holding=false;
+  function holdEnd(){if(lit||!holding)return;holding=false;window.__holdingLight=false;
+    /* 长按松手后紧跟的 click 不推进剧情、不迸墨点 */
+    if(performance.now()-holdDownAt>240)window.__suppressTapAt=Date.now();
+    cursorText.textContent=DATA[active]?DATA[active].cursor:'';
     var decay=setInterval(function(){
       if(holding){clearInterval(decay);return;}
       holdVal=Math.max(0,holdVal-0.05);setLit(holdVal);
       if(holdVal<=0)clearInterval(decay);
     },30);}
   addEventListener('pointerup',holdEnd);
+  addEventListener('pointercancel',holdEnd);
+  window.__isLit=function(){return lit;};
+  window.__resetLight=function(){lit=false;holdVal=0;holding=false;window.__holdingLight=false;
+    setLit(0);
+    scenes[9].cap.innerHTML='<p>灯亮之前，先站<span class="red">稳</span>。</p>';
+    var hb=document.getElementById('holdBtn');if(hb)hb.textContent='按住';
+    var gh=document.getElementById('galHold');
+    if(gh){gh.classList.remove('done','show');gh.querySelector('.lbl').textContent='按住画面 · 点亮聚光灯';}};
+  /* 本幕画面本身就是开关：短按照常推进，长按蓄力点亮 */
+  scenes[9].panel.addEventListener('pointerdown',function(e){if(!lit)holdBegin(e);});
+  scenes[9].panel.addEventListener('pointerleave',holdEnd);
+  scenes[9].panel.addEventListener('contextmenu',function(e){e.preventDefault();});
+  var galHoldEl=document.getElementById('galHold');
+  if(galHoldEl){
+    galHoldEl.addEventListener('pointerdown',function(e){if(!lit)holdBegin(e);});
+    galHoldEl.addEventListener('pointerleave',holdEnd);
+    galHoldEl.addEventListener('contextmenu',function(e){e.preventDefault();});
+    galHoldEl.addEventListener('keydown',function(e){
+      if((e.code==='Space'||e.code==='Enter')&&!e.repeat)holdBegin(e);});
+    galHoldEl.addEventListener('keyup',function(e){
+      if(e.code==='Space'||e.code==='Enter')holdEnd();});
+  }
 
   function mountExtra(i){
     var sc=scenes[i],d=DATA[i];sc.mounted=true;
@@ -337,7 +398,7 @@
         doorLight.style.width=(doorVal*0.55)+'%';
         sc.pImg.style.filter='brightness('+(1+doorVal/260)+')';
         if(doorVal>=96&&!doorDone){doorDone=true;cursorText.textContent='门开了';
-          setTimeout(function(){if(active===2)goTo(3);},650);}
+          setTimeout(function(){if(active===3)goTo(4);},650);}
         if(doorVal<60)doorDone=false;
       });
     }
@@ -381,7 +442,7 @@
         document.documentElement.style.setProperty('--accent',btn.dataset.accent);
         document.documentElement.style.setProperty('--accent-dark',btn.dataset.dark);
         cursorText.textContent='就它了';
-        setTimeout(function(){if(active===8)goTo(9);},1000);
+        setTimeout(function(){if(active===10)goTo(11);},1000);
       });
     });
     /* 拾壹 作品：筛选 + 点选 + 3D 倾斜 */
@@ -423,7 +484,7 @@
     var sc=scenes[i];sc.mounted=false;sc.works=null;
     if(sc.slot)sc.slot.innerHTML='';
     if(sc.worksSlot)sc.worksSlot.innerHTML='';
-    if(i===5)bars=[];
+    if(i===7)bars=[];
   }
 
   /* 前景墨尘 / 花瓣：不同大小 = 不同景深 */
