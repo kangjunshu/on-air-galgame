@@ -55,25 +55,46 @@
   <video id="galTitleVideo" data-video="1" poster="assets/img-01.svg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="动态首页：少年推开演播室的门，红灯亮起"></video>
   <div class="shade"></div>
   <div class="title-topbar">
-    <div class="title-brand">YUYE<i>.</i><small>播音与主持</small></div>
+    <div class="title-brand">
+      <span class="brand-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <strong>YUYE<i>.</i></strong>
+      <span class="brand-sub">播音<br>主持</span>
+    </div>
     <div class="title-tools">
-      <button id="titleMusic" aria-label="氛围配乐开关" title="氛围配乐">乐</button>
-      <button id="titleMemoryRound" aria-label="打开回忆放映室" title="回忆放映室">映</button>
+      <button id="titleMusic" aria-label="氛围配乐开关" aria-pressed="true" title="氛围配乐">
+        <svg class="ico-on" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <svg class="ico-off" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
+      </button>
+      <button id="titleSettings" aria-label="打开设置菜单" aria-haspopup="dialog" title="设置">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="1.6"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="1.6" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>
+      </button>
     </div>
   </div>
   <div id="galTitleInner">
     <div class="title-group">
-      <h1>念<em>白</em></h1>
-      <div class="title-brush" aria-hidden="true"></div>
-      <div class="title-tagline">开口之前，先听见呼吸</div>
-      <p>第一次出镜前的一小时，耳机那头，有个人比你还紧张。</p>
-      <div id="galMenu">
-        <button id="galStart" class="primary"><span>开始</span></button>
-        <button id="galContinue" disabled><span>继续</span></button>
-        <button id="galMemoryTitle"><span>回忆放映室</span></button>
+      <div class="title-head">
+        <span class="title-en" aria-hidden="true">VOICE OVER</span>
+        <h1>念<em>白</em></h1>
       </div>
+      <div class="title-brush" aria-hidden="true"></div>
+      <div class="title-tagline">开口之前，先听见呼吸。</div>
+      <p>第一次出镜前的一小时，耳机那头，有个人比你还紧张。</p>
     </div>
-    <div class="title-meta"><span>十六幕 · 四种结局</span><span>存档保存在本机</span></div>
+    <div id="galMenu">
+      <button id="galStart" class="primary">
+        <span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <span class="m-label">开始游戏</span><span class="m-en">NEW GAME</span>
+      </button>
+      <button id="galContinue" disabled>
+        <span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12V7.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <span class="m-label">继续游戏</span><span class="m-en">CONTINUE</span>
+      </button>
+      <button id="galMemoryTitle">
+        <span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L17 11l3 3"/></svg></span>
+        <span class="m-label">回忆放映室</span><span class="m-en">GALLERY</span>
+      </button>
+    </div>
+    <div class="title-meta"><span class="meta-left"><i aria-hidden="true"></i>十六幕 · 四种结局</span><span class="meta-tag">存档保存在本机</span></div>
   </div>
 </section>
 <div class="galModal" id="galMenuModal" role="dialog" aria-modal="true" aria-label="菜单">
@@ -89,7 +110,7 @@
       <button id="galHow" class="menu-row"><span>玩法</span><small>操作说明</small></button>
       <div class="menu-row menu-music">
         <button id="musicToggle" aria-label="氛围配乐开关" aria-pressed="true" title="氛围配乐">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4.5" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="17" y="13.5" width="4.5" height="7" rx="2" fill="currentColor" stroke="none"/><path d="M19.5 20.5c0 1.4-1.6 2-4 2"/></svg>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4.5" height="7" rx="0" fill="currentColor" stroke="none"/><rect x="17" y="13.5" width="4.5" height="7" rx="0" fill="currentColor" stroke="none"/><path d="M19.5 20.5c0 1.4-1.6 2-4 2"/></svg>
           <span>配乐</span>
         </button>
         <input id="musicVol" type="range" min="0" max="100" value="60" aria-label="配乐音量">

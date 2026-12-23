@@ -876,6 +876,8 @@ function musicUI(){
   b.classList.toggle('playing',music.on&&music.started);
   b.setAttribute('aria-pressed',music.on);
   $('musicVol').value=Math.round(music.vol*100);
+  var t=$('titleMusic');
+  if(t){t.classList.toggle('off',!music.on);t.setAttribute('aria-pressed',music.on);}
 }
 function pianoNote(freq,when,vel,dur){
   var ctx=music.ctx,o1=ctx.createOscillator(),o2=ctx.createOscillator(),
@@ -958,6 +960,6 @@ renderStats();lines=SCRIPT[0].slice();showLine();
 document.getElementById('titleMusic').addEventListener('click',function(){
   document.getElementById('musicToggle').click();
 });
-document.getElementById('titleMemoryRound').addEventListener('click',function(){
-  document.getElementById('galMemoryTitle').click();
+document.getElementById('titleSettings').addEventListener('click',function(){
+  document.getElementById('galMenuBtn').click();
 });
