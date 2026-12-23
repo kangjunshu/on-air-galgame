@@ -5,7 +5,7 @@
 
   /* ---------- 十二幕数据（全部同一画风动漫插画） ---------- */
   var DATA=[
-    {img:'assets/img-03.svg',no:'壹',name:'入场',en:'ON AIR',side:'r',cursor:'向下滚动',
+    {img:'assets/img-03.svg',no:'壹',name:'入场',en:'ON AIR',side:'r',cursor:'灯亮之前',
      meta:'<b>01</b> · 演播室 / 主播台',title:'念<em>白</em>',sub:'一名播音生的十六幕。灯亮之前，先听见呼吸。',
      cap:'故事从一扇门后开始，先听见的是<span class="red">呼吸</span>。',alt:'动漫插画：少年坐在演播室主播台前，红灯亮起',extra:'onair'},
     {img:'assets/img-05.svg',no:'贰',name:'相遇',en:'THE MEETING',side:'l',cursor:'接过牛奶',
@@ -57,7 +57,7 @@
   var N=DATA.length;window.__DATA=DATA;
 
   function extraHTML(d,i){
-    if(d.extra==='onair')return '<div class="onair"><i></i>ON AIR</div><div class="scrollcue">滚动</div>';
+    if(d.extra==='onair')return '<div class="onair"><i></i>ON AIR</div>';
     if(d.extra==='door')return '<div class="ctrl"><label for="doorRange">推开门<output id="doorOut">0%</output></label>'+
       '<input type="range" id="doorRange" min="0" max="100" value="0" aria-label="拖动推开演播室的门"></div>';
     if(d.extra==='wave')return '<div class="ctrl"><div class="wave" id="wave" aria-hidden="true"></div>'+
@@ -101,7 +101,7 @@
       '<div class="act"><span class="no">'+d.no+'</span><span class="name">'+d.name+'</span><span class="en">'+d.en+'</span></div>'+
       '<div class="headline"><div class="meta">'+d.meta+'</div><h2>'+d.title+'</h2>'+(d.sub?'<p>'+d.sub+'</p>':'')+'<div class="extra-slot"></div></div>'+
       '<div class="caption"><p>'+d.cap+'</p></div>'+
-      (i===0?'<div class="drag-hint">← 横拖也能翻页 →</div>':'');
+      '';
     stage.appendChild(s);
     return {el:s,bg:s.querySelector('.bg'),bgImg:s.querySelector('.bg img'),
       bgImg2:s.querySelector('.bg img.swap-layer'),

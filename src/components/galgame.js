@@ -631,7 +631,7 @@ function startGame(){
   $('galTitle').classList.add('hide');$('galTitleVideo').pause();
   $('galContinue').disabled=false;renderStats();
   if(curScene!==0){goScene(0);curScene=0;}
-  loadScene(0);toast('点对话框，或滑动往下走');
+  loadScene(0);toast('点对话框往下走');
 }
 $('galStart').addEventListener('click',startGame);
 $('galAgain').addEventListener('click',startGame);

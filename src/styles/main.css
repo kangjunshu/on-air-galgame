@@ -1292,40 +1292,40 @@ body.works-scene #duoSprites{opacity:0!important;visibility:hidden}
   .panel-wrap,.headline{top:calc(50% - 66px)}
   .scene.side-r .panel-wrap{right:clamp(210px,14.5vw,300px)}
   .scene.side-l .panel-wrap{left:clamp(210px,14.5vw,300px)}
-  .panel{width:min(790px,43vw,76vh)}
+  .panel{width:min(720px,40vw,70vh)}
   .headline{max-width:min(500px,35vw)}
   .scene.side-r .headline{left:clamp(72px,6.5vw,128px)}
   .scene.side-l .headline{right:clamp(72px,6.5vw,128px)}
   .headline .meta{font-size:12.5px}
-  .headline h2{font-size:clamp(52px,5.2vw,84px);margin:14px 0 18px}
-  .headline p{font-size:17px;line-height:1.95;max-width:450px}
+  .headline h2{font-size:clamp(48px,4.8vw,76px);margin:12px 0 16px}
+  .headline p{font-size:16px;line-height:1.9;max-width:430px}
   .ctrl{margin-top:24px}
   .ctrl label{font-size:12.5px}
   input[type=range]{width:min(340px,68vw)}
   .wave{height:68px}
-  #holdBtn{width:122px;height:122px;font-size:16px}
+  #holdBtn{width:114px;height:114px;font-size:15.5px}
   .choices{gap:34px;margin-top:28px}
-  .choice .ball{width:90px}
+  .choice .ball{width:84px}
   .choice .cname{font-size:18px}
   .credits{font-size:16.5px;line-height:2.35}
   #restart{padding:16px 42px 16px calc(42px + .34em);font-size:15.5px}
-  .works-wrap{top:calc(50% - 62px);width:min(1240px,calc(100vw - 220px))}
+  .works-wrap{top:calc(50% - 62px);width:min(1160px,calc(100vw - 220px))}
   .filters{gap:12px;margin-bottom:22px}
   .filters button{padding:9px 24px 9px calc(24px + .24em);font-size:13.5px;min-height:46px}
   .cards{gap:clamp(18px,2.6vw,36px)}
-  .card .face{height:clamp(190px,30vh,300px)}
+  .card .face{height:clamp(178px,28vh,272px)}
   .card .face .glyph{font-size:56px}
   .card h3{font-size:27px;padding:18px 24px 8px}
   .card p{font-size:14px;line-height:1.85;padding:0 24px}
   .card{padding-bottom:20px}
-  #duoSprites .sprite{width:136px;height:190px;
+  #duoSprites .sprite{width:128px;height:180px;
     bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #duoSprites .sprite.left{left:48px}
   #duoSprites .sprite.right{right:52px}
-  #galDialog{width:min(900px,64vw);min-height:118px;padding:32px 44px 22px;
+  #galDialog{width:min(840px,60vw);min-height:112px;padding:30px 42px 20px;
     bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #galName{font-size:16.5px;padding:8px 24px 8px calc(24px + .3em)}
-  #galText{font-size:19px;line-height:1.95;min-height:60px}
+  #galText{font-size:18.5px;line-height:1.9;min-height:56px}
   #galChoices .q{font-size:26px}
   .galChoice{width:min(660px,92vw);padding:20px 30px;font-size:18.5px;min-height:70px}
   #galChapter span{font-size:36px;padding:20px 40px 20px calc(40px + .34em)}
@@ -1349,7 +1349,7 @@ body.works-scene #duoSprites{opacity:0!important;visibility:hidden}
   #galMenu button{height:56px;min-height:54px;font-size:18px}
   #galTitle video,#galTitle .poster{top:88px;bottom:56px}
   .act{top:122px}
-  .panel{width:min(640px,40vw,68vh)}
+  .panel{width:min(600px,38vw,64vh)}
   .headline h2{font-size:clamp(44px,4.4vw,60px);margin:10px 0 12px}
   .headline p{font-size:15.5px;line-height:1.85}
   #holdBtn{width:100px;height:100px}
