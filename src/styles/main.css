@@ -413,10 +413,11 @@ font-weight:900;letter-spacing:.26em;padding:7px 18px 7px calc(18px + .26em);fon
 @media(prefers-reduced-motion:reduce){#galDialog.heartbeat,#galCG img{animation:none}.heartFloat{display:none}}
 
 /* ===== 性能版：换图交叉淡入 / 视频硬件加速 / 移动端降负 ===== */
-.panel img.swap-layer,.scene .bg img.swap-layer{opacity:0;transition:opacity .55s ease;pointer-events:none}
+.panel img.swap-layer,.scene .bg img.swap-layer{opacity:0;transition:opacity 1.15s ease;pointer-events:none}
 .scene .bg img.swap-layer{position:absolute;inset:0}
+#galCG{transition:opacity .9s ease,visibility .9s}
 #galCG img{position:absolute;inset:0}
-#galCG img.cg-top{opacity:0;transition:opacity .5s ease;animation:cgZoom 7s ease-out forwards}
+#galCG img.cg-top{opacity:0;transition:opacity 1.1s ease;animation:cgZoom 7s ease-out forwards}
 .panel video.gal-video,#galTitle video{transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .scene .bg,.panel-wrap,.fg-kanji{transform:translateZ(0)}
 /* 移动端与桌面同强度：速度线、纸纹颗粒、对话框强模糊一律不砍 */
@@ -437,7 +438,7 @@ font-weight:900;letter-spacing:.26em;padding:7px 18px 7px calc(18px + .26em);fon
 @keyframes sheetIn{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
   #galDialog,#galStats,#galTitleInner,#galChoices.show .q,#galChoices.show .galChoice,.galModal.show .galSheet{animation:none}
-  .panel img.swap-layer,.scene .bg img.swap-layer,#galCG img.cg-top{transition:none}
+  .panel img.swap-layer,.scene .bg img.swap-layer,#galCG,#galCG img.cg-top{transition:none}
   .onair i,.scrollcue::after{animation:none}
   .pill .thumb,.card,.choice .ball,#restart{transition:none}
   .panel.pulse{animation:none}

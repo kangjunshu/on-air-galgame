@@ -96,27 +96,13 @@
       bgImg2:s.querySelector('.bg img.swap-layer'),
       wrap:s.querySelector('.panel-wrap'),panel:s.querySelector('.panel'),
       pImg:s.querySelector('.panel img'),pImg2:s.querySelector('.panel img.swap-layer'),
-      kanji:s.querySelector('.fg-kanji'),poolIdx:0,swapToken:0,hidden:false,
+      kanji:s.querySelector('.fg-kanji'),currentArt:d.img,swapToken:0,hidden:false,
       act:s.querySelector('.act'),head:s.querySelector('.headline'),
       cap:s.querySelector('.caption'),works:null,mounted:false,
       slot:s.querySelector('.extra-slot'),worksSlot:s.querySelector('.works-slot')};
   });
-  /* 每幕图池：对话推进/定时轮换时交叉淡入换图，提前解码下一张防闪 */
-  var POOLS=[
-    ['assets/img-03.svg','assets/img-17.svg','assets/img-02.svg'],
-    ['assets/img-05.svg','assets/img-18.svg','assets/img-19.svg'],
-    ['assets/img-06.svg','assets/img-18.svg','assets/img-05.svg'],
-    ['assets/img-07.svg','assets/img-20.svg','assets/img-09.svg'],
-    ['assets/img-08.svg','assets/img-15.svg','assets/img-20.svg'],
-    ['assets/img-09.svg','assets/img-21.svg','assets/img-20.svg'],
-    ['assets/img-10.svg','assets/img-22.svg','assets/img-16.svg'],
-    ['assets/img-11.svg','assets/img-17.svg','assets/img-04.svg'],
-    ['assets/img-12.svg','assets/img-23.svg','assets/img-16.svg'],
-    ['assets/img-13.svg','assets/img-17.svg','assets/img-24.svg'],
-    ['assets/img-14.svg','assets/img-24.svg','assets/img-16.svg'],
-    ['assets/img-02.svg','assets/img-24.svg','assets/img-23.svg','assets/img-25.svg']
-  ];
-  scenes.forEach(function(sc,i){sc.poolIdx=POOLS[i].length-1;});
+  /* 换图只由对话节拍驱动：每 2-3 句切一张与当前剧情绑定的图（见 SCRIPT 的 art/cg 标注），
+     不做图池轮换、不定时自动切。慢交叉淡入，提前解码下一节拍防闪。 */
   function preloadArt(src){var im=new Image();im.decoding='async';im.src=src;
     if(im.decode)im.decode().catch(function(){});}
   function crossfade(base,top,src,token,sc){
@@ -124,19 +110,19 @@
     top.src=src;
     var show=function(){if(sc.swapToken!==token)return;top.style.opacity=1;
       setTimeout(function(){if(sc.swapToken!==token)return;
-        base.src=src;top.style.opacity=0;},580);};
+        base.src=src;top.style.opacity=0;},reduced?60:1180);};
     if(top.decode)top.decode().then(show).catch(show);else show();
   }
-  window.__cycleArt=function(i){
-    var sc=scenes[i],pool=POOLS[i];if(!sc||!pool)return;
-    sc.poolIdx=(sc.poolIdx+1)%pool.length;
-    var src=pool[sc.poolIdx],token=++sc.swapToken;
+  window.__setSceneArt=function(i,src){
+    var sc=scenes[i];if(!sc||!src||sc.currentArt===src)return false;
+    sc.currentArt=src;
+    var token=++sc.swapToken;
     crossfade(sc.pImg,sc.pImg2,src,token,sc);
     crossfade(sc.bgImg,sc.bgImg2,src,token,sc);
-    preloadArt(pool[(sc.poolIdx+1)%pool.length]);
+    return true;
   };
-  window.__preloadSceneArt=function(i){
-    var pool=POOLS[i];if(pool)pool.forEach(preloadArt);};
+  window.__preloadArt=preloadArt;
+  window.__preloadSceneArt=function(i){if(DATA[i])preloadArt(DATA[i].img);};
 
   /* 第捌幕初始全暗，长按才亮 */
   scenes[7].panel.querySelector('.dark-veil').style.opacity=0.82;
